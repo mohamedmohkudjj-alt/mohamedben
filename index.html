@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>محمد بن عيسى | موسوعة المكتبات الكبرى (50 مكتبة و 2,500 كتاب)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-sidebar: #161e2e;
+      --bg-sidebar-hover: #1f293d;
+      --bg-sidebar-active: #2563eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --text-sidebar: #e2e8f0;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.18);
+      --radius: 12px;
+      --sidebar-width: clamp(270px, 22vw, 330px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* التخطيط العام المتجاوب */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* الشريط الجانبي للمكتبات */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    .sidebar-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+    }
+
+    .brand-title {
+      min-width: 0;
+    }
+
+    .brand-title h1 {
+      font-size: clamp(1.1rem, 1.3vw, 1.28rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      display: block;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .close-sidebar-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-filter {
+      position: relative;
+      margin-top: 0.5rem;
+    }
+
+    .sidebar-filter input {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .sidebar-filter input::placeholder {
+      color: #94a3b8;
+    }
+
+    .sidebar-filter input:focus {
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .library-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      overscroll-behavior: contain;
+    }
+
+    .library-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .library-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+
+    .lib-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.72rem 0.85rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      text-align: right;
+      background: transparent;
+      color: var(--text-sidebar);
+      font-family: inherit;
+      width: 100%;
+      gap: 0.5rem;
+    }
+
+    .lib-item:hover {
+      background-color: var(--bg-sidebar-hover);
+    }
+
+    .lib-item.active {
+      background-color: var(--bg-sidebar-active);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .lib-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      overflow: hidden;
+    }
+
+    .lib-item-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lib-item-cat {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .lib-badge {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .lib-item.active .lib-badge {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* المحتوى الرئيسي */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* الشريط العلوي المتجاوب */
+    .topbar {
+      background: var(--bg-surface);
+      padding: 0.85rem clamp(1rem, 2.5vw, 2rem);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      padding: 0.52rem 0.8rem;
+      border-radius: 9px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-main);
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-site-name {
+      display: none;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 520px;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.62rem 2.5rem 0.62rem 2.2rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg-main);
+      color: var(--text-main);
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .search-input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #cbd5e1;
+      color: #fff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search.visible {
+      display: flex;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* لوحة النقاط والرتبة */
+    .points-hud {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 1px solid #f59e0b;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      color: #78350f;
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.15);
+      white-space: nowrap;
+    }
+
+    .points-value {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .rank-tag {
+      background: #78350f;
+      color: #fef3c7;
+      padding: 0.12rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-main);
+      border-color: #cbd5e1;
+    }
+
+    .btn-fav-toggle.active {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: #92400e;
+    }
+
+    .fav-count-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.05rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* منطقة العرض */
+    .workspace {
+      padding: clamp(1rem, 2.5vw, 2rem);
+      max-width: 1680px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    /* بطاقة ترويسة المكتبة الحالية */
+    .library-banner {
+      background: var(--bg-surface);
+      border-radius: var(--radius);
+      padding: clamp(1.1rem, 2vw, 1.5rem);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .banner-details {
+      flex: 1 1 300px;
+    }
+
+    .banner-details h2 {
+      font-size: clamp(1.15rem, 1.8vw, 1.48rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+      line-height: 1.35;
+    }
+
+    .banner-details p {
+      color: var(--text-muted);
+      font-size: clamp(0.84rem, 1.1vw, 0.93rem);
+    }
+
+    .banner-meta {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.38rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .meta-pill.secondary {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .meta-pill.success {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    /* شبكة الكتب المتجاوبة لجميع الشاشات (هواتف، تابلت، لابتوب، 4K) */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+      gap: clamp(0.9rem, 1.6vw, 1.35rem);
+    }
+
+    .book-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+
+    .book-card.completed-book {
+      border-color: #6ee7b7;
+      background: linear-gradient(to bottom, #ffffff 85%, #f0fdf4 100%);
+    }
+
+    .book-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .book-number {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .book-points-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #b45309;
+      background: var(--accent-light);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .book-points-pill.earned {
+      color: var(--success);
+      background: var(--success-light);
+    }
+
+    .book-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+      line-height: 1.4;
+    }
+
+    .book-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .book-desc {
+      font-size: 0.83rem;
+      color: #475569;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .book-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-cta-label {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .card-fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #cbd5e1;
+      transition: transform 0.15s, color 0.15s;
+      padding: 0.2rem;
+      line-height: 1;
+    }
+
+    .card-fav-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .card-fav-btn.is-fav {
+      color: #f59e0b;
+    }
+
+    /* التصفح بين الصفحات Pagination */
+    .pagination-bar {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .page-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* تذييل الصفحة */
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 1rem clamp(1rem, 2.5vw, 2rem);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .site-footer strong {
+      color: var(--primary);
+    }
+
+    /* حالة عدم وجود نتائج */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1.25rem;
+      background: var(--bg-surface);
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+    }
+
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .empty-state h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* النافذة المنبثقة Modal المتجاوبة */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.5rem, 2vw, 1.25rem);
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 700px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 1rem 1.35rem;
+      background: var(--bg-main);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 0.5rem;
+    }
+
+    .modal-header span {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.88rem;
+    }
+
+    .modal-close {
+      background: #e2e8f0;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #cbd5e1;
+    }
+
+    .modal-body {
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      overflow-y: auto;
+      flex: 1;
+      overscroll-behavior: contain;
+    }
+
+    .modal-title {
+      font-size: clamp(1.18rem, 2vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+      line-height: 1.35;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      background: var(--bg-main);
+      padding: 0.95rem;
+      border-radius: 10px;
+      margin-bottom: 1.15rem;
+      font-size: 0.86rem;
+    }
+
+    .modal-meta-item strong {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .modal-summary-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .modal-summary-text {
+      color: #334155;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    /* قسم أسئلة الكتاب داخل النافذة المنبثقة */
+    .quiz-section {
+      border-top: 2px solid var(--border);
+      padding-top: 1.35rem;
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quiz-header-bar h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .quiz-score-pill {
+      background: var(--accent-light);
+      color: #92400e;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .question-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .question-text {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      flex: 1 1 220px;
+    }
+
+    .q-points-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .q-points-badge.solved {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 0.68rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .q-feedback {
+      margin-top: 0.6rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .q-feedback.ok {
+      color: var(--success);
+    }
+
+    .q-feedback.err {
+      color: var(--danger);
+    }
+
+    .modal-footer {
+      padding: 0.95rem 1.35rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      background: #fafafa;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    .btn-fav-modal.saved {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* إشعار كسب النقاط */
+    .points-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: auto;
+      max-width: calc(100vw - 40px);
+      background: #065f46;
+      color: #fff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      transform: translateY(140%);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .points-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* غطاء الشريط الجانبي للهواتف والتابلت */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 45;
+    }
+
+    /* =========================================================
+       استعلامات الوسائط لدعم جميع أنواع الشاشات بدقة
+       ========================================================= */
+
+    /* الأجهزة اللوحية (Tablets) والشاشات المتوسطة */
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: min(85vw, 330px);
+        transform: translateX(100%);
+        box-shadow: -8px 0 25px rgba(0, 0, 0, 0.25);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .mobile-site-name {
+        display: inline-block;
+      }
+
+      .close-sidebar-btn {
+        display: flex;
+      }
+    }
+
+    /* الهواتف الذكية (Smartphones) */
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 0.75rem 0.9rem;
+        gap: 0.65rem;
+      }
+
+      .topbar-right {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+      }
+
+      .search-wrapper {
+        flex: 1 1 100%;
+        order: 3;
+        max-width: 100%;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .points-hud {
+        flex: 1;
+        justify-content: space-between;
+        padding: 0.42rem 0.7rem;
+        font-size: 0.82rem;
+      }
+
+      .modal-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-footer .btn {
+        flex: 1 1 100%;
+      }
+
+      .points-toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        text-align: center;
+      }
+    }
+
+    /* الهواتف الصغيرة جداً (Small Phones <= 380px) */
+    @media (max-width: 380px) {
+      .rank-tag {
+        display: none;
+      }
+      .page-btn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 0.55rem;
+        font-size: 0.82rem;
+      }
+    }
+
+    /* الشاشات الكبيرة جداً (4K & Ultrawide >= 1800px) */
+    @media (min-width: 1800px) {
+      html {
+        font-size: 17px;
+      }
+      .workspace {
+        max-width: 1920px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="points-toast" id="pointsToast">🎉 أحسنت! حصلت على +10 نقاط</div>
+
+  <div class="app-container">
+    <!-- الشريط الجانبي للمكتبات الـ 50 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div class="brand-title">
+              <h1>محمد بن عيسى</h1>
+              <span>50 مكتبة • 2,500 كتاب • 7,500 سؤال</span>
+            </div>
+          </div>
+          <button type="button" class="close-sidebar-btn" id="closeSidebarBtn" aria-label="إغلاق القائمة">✕</button>
+        </div>
+        <div class="sidebar-filter">
+          <input type="text" id="libraryFilterInput" placeholder="تصفية قائمة المكتبات (1 - 50)..." />
+        </div>
+      </div>
+      <div class="library-list" id="libraryList"></div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح قائمة المكتبات">☰</button>
+          <span class="mobile-site-name">📚 محمد بن عيسى</span>
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="globalSearchInput"
+              class="search-input"
+              placeholder="ابحث في 2,500 كتاب عن عنوان، مؤلف، تصنيف، أو مكتبة..."
+            />
+            <button type="button" class="clear-search" id="clearSearchBtn" title="مسح البحث">✕</button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- عداد النقاط والرتبة -->
+          <div class="points-hud" title="اجمع النقاط عبر الإجابة على أسئلة الكتب">
+            <span>🏆 النقاط: <span class="points-value" id="totalPointsDisplay">0</span></span>
+            <span class="rank-tag" id="userRankDisplay">قارئ مبتدئ</span>
+          </div>
+
+          <button type="button" class="btn btn-fav-toggle" id="favoritesViewBtn">
+            <span>⭐ المفضلة</span>
+            <span class="fav-count-badge" id="favCountBadge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <!-- ترويسة العرض الحالي -->
+        <div class="library-banner" id="libraryBanner">
+          <div class="banner-details">
+            <h2 id="bannerTitle">المكتبة 01: مكتبة التاريخ والحضارات</h2>
+            <p id="bannerSubtitle">تضم نخبة من المؤلفات والمراجع المتخصصة في التاريخ والحضارات الإنسانية.</p>
+          </div>
+          <div class="banner-meta">
+            <span class="meta-pill" id="bannerCountPill">50 كتاباً</span>
+            <span class="meta-pill success" id="bannerSolvedPill">الأسئلة المحلولة: 0</span>
+            <span class="meta-pill secondary" id="bannerCategoryPill">التصنيف: التاريخ</span>
+          </div>
+        </div>
+
+        <!-- شبكة عرض الكتب -->
+        <div class="books-grid" id="booksGrid"></div>
+
+        <!-- أزرار التنقل بين الصفحات -->
+        <nav class="pagination-bar" id="paginationBar" aria-label="التنقل بين الصفحات"></nav>
+      </section>
+
+      <footer class="site-footer">
+        <strong>محمد بن عيسى</strong> • موسوعة المكتبات الكبرى الرقمية (50 مكتبة و 2,500 كتاب تفاعلي)
+      </footer>
+    </main>
+  </div>
+
+  <!-- النافذة المنبثقة لتفاصيل الكتاب وأسئلته -->
+  <div class="modal-overlay" id="bookModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+      <div class="modal-header">
+        <span id="modalBookBadge">الكتاب #0001</span>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title" id="modalBookTitle">عنوان الكتاب</h3>
+        <div class="modal-meta-grid">
+          <div class="modal-meta-item">
+            <strong>المؤلف</strong>
+            <span id="modalBookAuthor">-</span>
+          </div>
+          <div class="modal-meta-item">
+            <strong>سنة النشر</strong>
+            <span id="modalBookYear">-</span>
+          </div>
+          <div class="modal-meta-item">
+            <strong>التصنيف المعرفي</strong>
+            <span id="modalBookCategory">-</span>
+          </div>
+          <div class="modal-meta-item">
+            <strong>المكتبة الحاضنة</strong>
+            <span id="modalBookLibrary">-</span>
+          </div>
+        </div>
+
+        <div class="modal-summary-title">نبذة وملخص الكتاب:</div>
+        <p class="modal-summary-text" id="modalBookSummary"></p>
+
+        <!-- قسم الأسئلة والنقاط الخاص بالكتاب -->
+        <div class="quiz-section">
+          <div class="quiz-header-bar">
+            <h4>📝 أسئلة الكتاب واختبار الفهم</h4>
+            <span class="quiz-score-pill" id="modalBookPointsStatus">نقاط الكتاب: 0 / 45</span>
+          </div>
+          <div id="modalQuestionsContainer"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-fav-modal" id="modalFavBtn">⭐ إضافة إلى المفضلة</button>
+        <button type="button" class="btn btn-primary" id="modalDoneBtn">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. مصفوفات البيانات الأساسية للتوليد البرمجي الواقعي
+      const CATEGORIES_DATA = [
+        {
+          name: "التاريخ",
+          libTitle: "مكتبة التاريخ والحضارات",
+          focus: "تحليل الوثائق والحقب الحضارية",
+          prefixes: ["تاريخ", "سير", "ملامح", "وثائق", "فجر", "سقوط", "نهضة", "أسرار", "حوليات", "موسوعة"],
+          topics: ["الأندلس", "الحضارة الإسلامية", "بلاد الرافدين", "العصور الوسطى", "طريق الحرير", "مصر القديمة", "الممالك المنسية", "الفتوحات الكبرى", "المدن التاريخية", "النهضة الأوروبية"],
+          authors: ["د. عبد الرحمن الرافعي", "د. قاسم عبده قاسم", "د. أحمد فخري", "د. نقولا زيادة", "د. شاكر مصطفى", "د. جواد علي", "د. حسين مؤنس", "د. عبد العزيز الدوري", "د. عفيف بهنسي", "د. جمال حمدان"]
+        },
+        {
+          name: "الفلسفة",
+          libTitle: "مكتبة الفلسفة والفكر الإنساني",
+          focus: "الاستدلال المنطقي ونقد المعرفة",
+          prefixes: ["مدخل إلى", "نقد", "تأملات في", "جدلية", "مبادئ", "فلسفة", "منطق", "ما بعد", "أصول", "رسالة في"],
+          topics: ["العقل والوجود", "الأخلاق والقيم", "المعرفة الإنسانية", "الحرية والإرادة", "الجمال والفن", "الفلسفة اليونانية", "الفكر المعاصر", "الوعي والزمان", "العدالة الاجتماعية", "المنطق الرمزي"],
+          authors: ["د. زكي نجيب محمود", "د. عبد الرحمن بدوي", "د. فؤاد زكريا", "د. طه عبد الرحمن", "د. محمد عابد الجابري", "د. يمنى طريف الخولي", "د. إمام عبد الفتاح إمام", "د. مراد وهبة", "د. حسن حنفي", "د. ناصيف نصار"]
+        },
+        {
+          name: "العلوم",
+          libTitle: "مكتبة العلوم الطبيعية والفيزياء",
+          focus: "القوانين التجريبية والظواهر الفيزيائية",
+          prefixes: ["أساسيات", "مبادئ", "نظريات", "مقدمة في", "آفاق", "قوانين", "تجارب", "بنية", "مفاهيم", "موسوعة"],
+          topics: ["الفيزياء الكمية", "الكيمياء العضوية", "النسبية العامة", "الديناميكا الحرارية", "المادة والطاقة", "علم الوراثة الجزيئي", "البصريات الحديثة", "الفيزياء النووية", "الكيمياء الحيوية", "العلوم التطبيقية"],
+          authors: ["د. أحمد زويل", "د. علي مصطفى مشرفة", "د. فاروق الباز", "د. عصام حجي", "د. محمد باسل الطائي", "د. نضال قسوم", "د. مصطفى محمود", "د. سميرة موسى", "د. منير نايفة", "د. رشدي راشد"]
+        },
+        {
+          name: "الأدب",
+          libTitle: "مكتبة الأدب العالمي والعربي",
+          focus: "البلاغة والسرد والنقد الأدبي",
+          prefixes: ["ديوان", "مختارات من", "روائع", "ظلال", "حكايات", "نصوص", "دراسات في", "بلاغة", "أصداء", "مرايا"],
+          topics: ["الشعر العربي الكلاسيكي", "الرواية الحديثة", "النقد الأدبي", "المسرح المعاصر", "الأدب المقارن", "القصة القصيرة", "المعلقات السبع", "أدب الرحلات", "السرديات الكبرى", "البيان والتبيين"],
+          authors: ["نجيب محفوظ", "طه حسين", "عباس محمود العقاد", "توفيق الحكيم", "جبران خليل جبران", "ميخائيل نعيمة", "الطيب صالح", "غسان كنفاني", "إحسان عبد القدوس", "يوسف إدريس"]
+        },
+        {
+          name: "الفلك",
+          libTitle: "مكتبة الفلك وعلوم الفضاء",
+          focus: "رصد الأجرام السماوية وميكانيكا الكون",
+          prefixes: ["أطلس", "أسرار", "رصد", "استكشاف", "مدارات", "عجائب", "رحلة عبر", "دليل", "ميكانيكا", "تكوين"],
+          topics: ["المجرات البعيدة", "الثقوب السوداء", "المجموعة الشمسية", "النجوم النيوترونية", "علم الكونيات", "التلسكوبات الفضائية", "نشأة الكون", "الكواكب الخارجية", "المذنبات والنيازك", "الفيزياء الفلكية"],
+          authors: ["د. نضال قسوم", "د. شوقي الدلال", "د. عبد الأمير المؤمن", "د. محمد باسل الطائي", "د. عصام حجي", "د. سراج فتحي", "د. حميد مجول النعيمي", "د. عدنان الشواشي", "د. زهير الكرمي", "د. عماد مجاهد"]
+        },
+        {
+          name: "الطب",
+          libTitle: "مكتبة الطب وعلوم الصحة",
+          focus: "التشخيص السريري والوقاية العلاجية",
+          prefixes: ["المرجع في", "أسس", "أطلس", "التشخيص السريري في", "مبادئ", "الوقاية من", "علاج", "علم", "مستجدات", "دليل"],
+          topics: ["تشريح جسم الإنسان", "علم المناعة", "طب الأعصاب", "أمراض القلب والأوعية", "الصحة العامة", "علم الأدوية السريري", "الطب الباطني", "التغذية العلاجية", "الجراحة الحديثة", "علم الأوبئة"],
+          authors: ["د. مجدي يعقوب", "د. محمد غنيم", "د. حسام موافي", "د. هاني الناظر", "د. أحمد عكاشة", "د. يحيى الرخاوي", "د. محمد المخزنجي", "د. علاء إدريس", "د. سلوى الرفاعي", "د. طارق السويدان"]
+        },
+        {
+          name: "البرمجة",
+          libTitle: "مكتبة البرمجة وعلوم الحاسوب",
+          focus: "بناء الخوارزميات وهندسة البرمجيات",
+          prefixes: ["احتراف", "مبادئ", "تصميم", "هندسة", "خوارزميات", "بناء", "دليل المطور إلى", "تطوير", "أمن", "أساسيات"],
+          topics: ["هياكل البيانات", "الذكاء الاصطناعي", "تطوير تطبيقات الويب", "قواعد البيانات العلائقية", "الأمن السيبراني", "الشبكات والبروتوكولات", "أنظمة التشغيل", "تعلم الآلة العميق", "البرمجة كائنية التوجه", "الحوسبة السحابية"],
+          authors: ["م. أسامة الزيرو", "د. محمد شادي", "م. عبد الله عيد", "د. طارق رشيد", "م. حسونة", "د. سامر العاني", "م. نور حمصي", "د. كريم عبد الله", "م. أحمد ناصر", "د. وائل الصالح"]
+        },
+        {
+          name: "الاقتصاد",
+          libTitle: "مكتبة الاقتصاد وإدارة الأعمال",
+          focus: "تحليل الأسواق والتخطيط المالي",
+          prefixes: ["مبادئ", "نظريات", "تحليل", "استراتيجيات", "مستقبل", "أسواق", "إدارة", "تاريخ", "سياسات", "اقتصاديات"],
+          topics: ["الاقتصاد الكلي", "الأسواق المالية", "التنمية المستدامة", "ريادة الأعمال", "التجارة الدولية", "البنوك والتمويل", "الاقتصاد الرقمي", "إدارة المخاطر", "التخطيط الاستراتيجي", "الاستثمار الذكي"],
+          authors: ["د. جلال أمين", "د. حازم الببلاوي", "د. رمزي زكي", "د. يوسف صايغ", "د. سمير أمين", "د. إبراهيم شحاتة", "د. محمد العريان", "د. عمرو محيي الدين", "د. سلطان أبو علي", "د. بطرس غالي"]
+        },
+        {
+          name: "الفن",
+          libTitle: "مكتبة الفنون والعمارة والتصميم",
+          focus: "التكوين البصري والجماليات المعمارية",
+          prefixes: ["جماليات", "تاريخ", "مدارس", "فلسفة", "روائع", "أصول", "تكوين", "لغة", "فنون", "معالم"],
+          topics: ["العمارة الإسلامية", "التصوير التشكيلي", "الخط العربي", "النحت الكلاسيكي", "التصميم الجرافيكي", "الموسيقى الشرقية", "السينما العالمية", "الزخرفة الهندسية", "الألوان والظلال", "العمارة الحديثة"],
+          authors: ["د. ثروت عكاشة", "د. عفيف بهنسي", "د. شاكر حسن آل سعيد", "د. كمال الملاخ", "د. نعمت إسماعيل علام", "د. محسن عطية", "د. صبري منصور", "د. فؤاد دوارة", "د. صلاح بهنسي", "د. ليلى السليمان"]
+        },
+        {
+          name: "الجغرافيا",
+          libTitle: "مكتبة الجغرافيا وعلوم الأرض",
+          focus: "دراسة التضاريس والمناخ والموارد",
+          prefixes: ["أطلس", "جغرافية", "دراسات في", "تضاريس", "مناخ", "خرائط", "معجم", "البيئة في", "موارد", "مسالك"],
+          topics: ["الوطن العربي", "المناخ والطقس", "الجيولوجيا البنائية", "البحار والمحيطات", "الجغرافيا البشرية", "نظم المعلومات الجغرافية", "الصحاري الكبرى", "الأنهار والأحواض", "التوزيع السكاني", "الكوارث الطبيعية"],
+          authors: ["د. جمال حمدان", "د. سليمان حزين", "د. محمد صفي الدين", "د. يوسف توني", "د. صلاح الدين الشامي", "د. فتحي أبو عيانة", "د. عبد العزيز طريح", "د. جودة حسنين جودة", "د. شاكر خصباك", "د. حسن سيد أحمد"]
+        }
+      ];
+
+      const SUMMARY_TEMPLATES = [
+        "يتناول هذا الكتاب بأسلوب علمي رصين ومنهجي أبرز القضايا المتعلقة بمجال {cat}، مستعرضاً الجذور التاريخية والتطورات المعاصرة مدعومة بالأمثلة والتحليلات الدقيقة.",
+        "مرجع شامل يضع بين يدي القارئ والباحث خلاصة الدراسات والأبحاث في موضوع {topic}، مع التركيز على التطبيقات العملية والرؤى النقدية الحديثة.",
+        "يقدم المؤلف في هذا العمل قراءة معمقة ومبسطة في آنٍ واحد حول {topic}، موضحاً المفاهيم الأساسية والنظريات التي شكلت هذا الحقل المعرفي.",
+        "دراسة تحليلية متكاملة تستكشف أبعاد {topic} وتأثيره المباشر على تطور المعرفة الإنسانية، بأسلوب سلس يناسب المتخصصين والقراء المثقفين على حد سواء.",
+        "يجمع هذا الإصدار بين الأصالة والحداثة في معالجة موضوعات {cat}، ويقدم إطاراً معرفياً منظماً يساعد على فهم الظواهر والقوانين المرتبطة بـ {topic}."
+      ];
+
+      // دالة توليد 3 أسئلة مخصصة لكل كتاب مع نقاط مختلفة (10، 15، 20 نقطة = 45 نقطة لكل كتاب)
+      function generateBookQuestions(bookId, title, author, year, category, topic, focus, allAuthors) {
+        const wrongAuthor1 = allAuthors[(bookId + 1) % allAuthors.length];
+        const wrongAuthor2 = allAuthors[(bookId + 3) % allAuthors.length];
+        const wrongYear1 = year - 6;
+        const wrongYear2 = year + 4 > 2026 ? 2021 : year + 4;
+
+        const pos1 = bookId % 3;
+        const opts1 = [author, wrongAuthor1, wrongAuthor2];
+        if (pos1 === 1) [opts1[0], opts1[1]] = [opts1[1], opts1[0]];
+        if (pos1 === 2) [opts1[0], opts1[2]] = [opts1[2], opts1[0]];
+
+        const pos2 = (bookId + 1) % 3;
+        const opts2 = [`عام ${year}م`, `عام ${wrongYear1}م`, `عام ${wrongYear2}م`];
+        if (pos2 === 1) [opts2[0], opts2[1]] = [opts2[1], opts2[0]];
+        if (pos2 === 2) [opts2[0], opts2[2]] = [opts2[2], opts2[0]];
+
+        const pos3 = (bookId + 2) % 3;
+        const opts3 = [
+          `${focus} في موضوع ${topic}`,
+          "قواعد الإملاء والترقيم اللغوي فقط",
+          "صيانة الأجهزة الميكانيكية الثقيلة"
+        ];
+        if (pos3 === 1) [opts3[0], opts3[1]] = [opts3[1], opts3[0]];
+        if (pos3 === 2) [opts3[0], opts3[2]] = [opts3[2], opts3[0]];
+
+        return [
+          {
+            qId: `${bookId}-q1`,
+            points: 10,
+            question: `السؤال الأول (سهل): من هو مؤلف كتاب "${title}"؟`,
+            options: opts1,
+            correctIndex: pos1
+          },
+          {
+            qId: `${bookId}-q2`,
+            points: 15,
+            question: `السؤال الثاني (متوسط): في أي سنة تم نشر هذا الكتاب؟`,
+            options: opts2,
+            correctIndex: pos2
+          },
+          {
+            qId: `${bookId}-q3`,
+            points: 20,
+            question: `السؤال الثالث (متقدم): ما المحور الأساسي الذي يركز عليه الكتاب ضمن تصنيف "${category}"؟`,
+            options: opts3,
+            correctIndex: pos3
+          }
+        ];
+      }
+
+      // 2. توليد قاعدة البيانات البرمجية: 50 مكتبة × 50 كتاب = 2,500 كتاب
+      const libraries = [];
+      const allBooks = [];
+      let globalBookCounter = 1;
+
+      for (let libIdx = 1; libIdx <= 50; libIdx++) {
+        const catObj = CATEGORIES_DATA[(libIdx - 1) % CATEGORIES_DATA.length];
+        const cycleNumber = Math.ceil(libIdx / CATEGORIES_DATA.length);
+        const paddedLibNum = String(libIdx).padStart(2, "0");
+        const editionLabels = ["المركزية", "الكبرى", "التخصصية", "الحديثة", "البحثية"];
+        const editionSuffix = cycleNumber > 1 ? ` (${editionLabels[(cycleNumber - 2) % editionLabels.length]})` : "";
+
+        const libraryId = `lib-${libIdx}`;
+        const libraryName = `المكتبة ${paddedLibNum}: ${catObj.libTitle}${editionSuffix}`;
+        const libraryBooks = [];
+
+        for (let bIdx = 1; bIdx <= 50; bIdx++) {
+          const prefix = catObj.prefixes[(bIdx + libIdx) % catObj.prefixes.length];
+          const topic = catObj.topics[(bIdx * 3 + libIdx) % catObj.topics.length];
+          const author = catObj.authors[(bIdx + libIdx * 2) % catObj.authors.length];
+          const year = 1955 + ((libIdx * 7 + bIdx * 3) % 72);
+          const partSuffix = bIdx > 25 ? ` - الجزء ${((bIdx - 1) % 3) + 1}` : "";
+          const title = `${prefix} ${topic}${partSuffix}`;
+
+          const template = SUMMARY_TEMPLATES[(globalBookCounter + libIdx) % SUMMARY_TEMPLATES.length];
+          const summary = template
+            .replace("{cat}", catObj.name)
+            .replace(/\{topic\}/g, topic);
+
+          const questions = generateBookQuestions(
+            globalBookCounter,
+            title,
+            author,
+            year,
+            catObj.name,
+            topic,
+            catObj.focus,
+            catObj.authors
+          );
+
+          const maxPoints = questions.reduce((sum, q) => sum + q.points, 0);
+
+          const book = {
+            id: globalBookCounter,
+            code: `#${String(globalBookCounter).padStart(4, "0")}`,
+            localIndex: bIdx,
+            title,
+            author,
+            year,
+            category: catObj.name,
+            libraryId,
+            libraryName,
+            summary,
+            questions,
+            maxPoints
+          };
+
+          libraryBooks.push(book);
+          allBooks.push(book);
+          globalBookCounter++;
+        }
+
+        libraries.push({
+          id: libraryId,
+          number: paddedLibNum,
+          name: libraryName,
+          shortName: `المكتبة ${paddedLibNum}`,
+          category: catObj.name,
+          description: `تضم هذه المكتبة مجموعة مختارة ومفهرسة من 50 كتاباً متخصصاً في مجال ${catObj.name}، ويحتوي كل كتاب على 3 أسئلة تفاعلية لجمع النقاط.`,
+          books: libraryBooks
+        });
+      }
+
+      // 3. إدارة الحالة والمفضلة ونظام النقاط (localStorage)
+      const STORAGE_KEY_FAVS = "mohamed_benaissa_favorites_v1";
+      const STORAGE_KEY_POINTS = "mohamed_benaissa_points_v1";
+
+      let favoriteIds = new Set();
+      let pointsState = {
+        totalPoints: 0,
+        solvedQuestions: {}
+      };
+
+      try {
+        const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEY_FAVS) || "[]");
+        if (Array.isArray(savedFavs)) {
+          favoriteIds = new Set(savedFavs);
+        }
+        const savedPoints = JSON.parse(localStorage.getItem(STORAGE_KEY_POINTS) || "null");
+        if (savedPoints && typeof savedPoints.totalPoints === "number" && savedPoints.solvedQuestions) {
+          pointsState = savedPoints;
+        }
+      } catch (e) {}
+
+      function saveFavorites() {
+        try {
+          localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify(Array.from(favoriteIds)));
+        } catch (e) {}
+        updateFavCountUI();
+      }
+
+      function savePointsState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_POINTS, JSON.stringify(pointsState));
+        } catch (e) {}
+        updatePointsHUD();
+      }
+
+      function getRankTitle(pts) {
+        if (pts >= 2000) return "أسطورة الموسوعة 👑";
+        if (pts >= 1000) return "علامة موسوعي 🌟";
+        if (pts >= 500) return "باحث خبير 🎓";
+        if (pts >= 200) return "قارئ متمرس 📖";
+        if (pts >= 50) return "قارئ نشط ✨";
+        return "قارئ مبتدئ 🌱";
+      }
+
+      function getBookEarnedPoints(book) {
+        return book.questions.reduce((acc, q) => {
+          return acc + (pointsState.solvedQuestions[q.qId] ? q.points : 0);
+        }, 0);
+      }
+
+      const state = {
+        selectedLibraryId: libraries[0].id,
+        librarySidebarFilter: "",
+        searchQuery: "",
+        showFavoritesOnly: false,
+        currentPage: 1,
+        itemsPerPage: 12,
+        activeModalBookId: null
+      };
+
+      // 4. مراجع عناصر DOM
+      const sidebar = document.getElementById("sidebar");
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+      const libraryFilterInput = document.getElementById("libraryFilterInput");
+      const libraryListEl = document.getElementById("libraryList");
+      const globalSearchInput = document.getElementById("globalSearchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const favoritesViewBtn = document.getElementById("favoritesViewBtn");
+      const favCountBadge = document.getElementById("favCountBadge");
+      const totalPointsDisplay = document.getElementById("totalPointsDisplay");
+      const userRankDisplay = document.getElementById("userRankDisplay");
+      const pointsToast = document.getElementById("pointsToast");
+
+      const bannerTitle = document.getElementById("bannerTitle");
+      const bannerSubtitle = document.getElementById("bannerSubtitle");
+      const bannerCountPill = document.getElementById("bannerCountPill");
+      const bannerSolvedPill = document.getElementById("bannerSolvedPill");
+      const bannerCategoryPill = document.getElementById("bannerCategoryPill");
+      const booksGrid = document.getElementById("booksGrid");
+      const paginationBar = document.getElementById("paginationBar");
+
+      // عناصر النافذة المنبثقة
+      const bookModal = document.getElementById("bookModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalDoneBtn = document.getElementById("modalDoneBtn");
+      const modalBookBadge = document.getElementById("modalBookBadge");
+      const modalBookTitle = document.getElementById("modalBookTitle");
+      const modalBookAuthor = document.getElementById("modalBookAuthor");
+      const modalBookYear = document.getElementById("modalBookYear");
+      const modalBookCategory = document.getElementById("modalBookCategory");
+      const modalBookLibrary = document.getElementById("modalBookLibrary");
+      const modalBookSummary = document.getElementById("modalBookSummary");
+      const modalBookPointsStatus = document.getElementById("modalBookPointsStatus");
+      const modalQuestionsContainer = document.getElementById("modalQuestionsContainer");
+      const modalFavBtn = document.getElementById("modalFavBtn");
+
+      let toastTimer = null;
+      function showPointsToast(msg) {
+        pointsToast.textContent = msg;
+        pointsToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          pointsToast.classList.remove("show");
+        }, 2600);
+      }
+
+      // 5. دوال العرض والتحديث
+      function updatePointsHUD() {
+        totalPointsDisplay.textContent = pointsState.totalPoints;
+        userRankDisplay.textContent = getRankTitle(pointsState.totalPoints);
+        const solvedCount = Object.keys(pointsState.solvedQuestions).length;
+        bannerSolvedPill.textContent = `الأسئلة المحلولة: ${solvedCount}`;
+      }
+
+      function updateFavCountUI() {
+        favCountBadge.textContent = favoriteIds.size;
+        favoritesViewBtn.classList.toggle("active", state.showFavoritesOnly);
+      }
+
+      function renderLibrariesSidebar() {
+        const filterText = state.librarySidebarFilter.trim().toLowerCase();
+        const filteredLibs = libraries.filter(lib =>
+          lib.name.toLowerCase().includes(filterText) ||
+          lib.category.toLowerCase().includes(filterText)
+        );
+
+        if (filteredLibs.length === 0) {
+          libraryListEl.innerHTML = `<div style="padding:1rem; text-align:center; color:#94a3b8; font-size:0.85rem;">لا توجد مكتبة مطابقة</div>`;
+          return;
+        }
+
+        libraryListEl.innerHTML = filteredLibs.map(lib => {
+          const isActive = !state.showFavoritesOnly && !state.searchQuery.trim() && lib.id === state.selectedLibraryId;
+          return `
+            <button type="button" class="lib-item ${isActive ? "active" : ""}" data-lib-id="${lib.id}">
+              <div class="lib-item-info">
+                <span class="lib-item-name">${lib.name}</span>
+                <span class="lib-item-cat">التصنيف: ${lib.category}</span>
+              </div>
+              <span class="lib-badge">${lib.books.length}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function getFilteredBooks() {
+        const query = state.searchQuery.trim().toLowerCase();
+
+        if (state.showFavoritesOnly) {
+          let favBooks = allBooks.filter(b => favoriteIds.has(b.id));
+          if (query) {
+            favBooks = favBooks.filter(b =>
+              b.title.toLowerCase().includes(query) ||
+              b.author.toLowerCase().includes(query) ||
+              b.libraryName.toLowerCase().includes(query) ||
+              b.category.toLowerCase().includes(query)
+            );
+          }
+          return favBooks;
+        }
+
+        if (query) {
+          return allBooks.filter(b =>
+            b.title.toLowerCase().includes(query) ||
+            b.author.toLowerCase().includes(query) ||
+            b.libraryName.toLowerCase().includes(query) ||
+            b.category.toLowerCase().includes(query)
+          );
+        }
+
+        const currentLib = libraries.find(l => l.id === state.selectedLibraryId) || libraries[0];
+        return currentLib.books;
+      }
+
+      function updateBanner(totalFilteredCount) {
+        const query = state.searchQuery.trim();
+
+        if (state.showFavoritesOnly) {
+          bannerTitle.textContent = "⭐ قائمة الكتب المفضلة";
+          bannerSubtitle.textContent = query
+            ? `نتائج البحث داخل مفضلتك عن: "${query}"`
+            : "الكتب التي قمت بحفظها للرجوع إليها لاحقاً.";
+          bannerCountPill.textContent = `${totalFilteredCount} كتاب`;
+          bannerCategoryPill.textContent = "المفضلة الشخصية";
+          return;
+        }
+
+        if (query) {
+          bannerTitle.textContent = `نتائج البحث الشامل: "${query}"`;
+          bannerSubtitle.textContent = "البحث يشمل جميع المكتبات الـ 50 والـ 2,500 كتاب.";
+          bannerCountPill.textContent = `${totalFilteredCount} نتيجة مطابقة`;
+          bannerCategoryPill.textContent = "بحث شامل";
+          return;
+        }
+
+        const currentLib = libraries.find(l => l.id === state.selectedLibraryId) || libraries[0];
+        bannerTitle.textContent = currentLib.name;
+        bannerSubtitle.textContent = currentLib.description;
+        bannerCountPill.textContent = `${currentLib.books.length} كتاباً`;
+        bannerCategoryPill.textContent = `التصنيف: ${currentLib.category}`;
+      }
+
+      function renderBooksAndPagination() {
+        const filteredBooks = getFilteredBooks();
+        const totalItems = filteredBooks.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / state.itemsPerPage));
+
+        if (state.currentPage > totalPages) {
+          state.currentPage = totalPages;
+        }
+
+        updateBanner(totalItems);
+
+        if (totalItems === 0) {
+          booksGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <div class="empty-state-icon">${state.showFavoritesOnly ? "⭐" : "📭"}</div>
+              <h3>${state.showFavoritesOnly ? "قائمة المفضلة فارغة حالياً" : "لم يتم العثور على كتب مطابقة"}</h3>
+              <p>${state.showFavoritesOnly ? "انقر على أيقونة النجمة في أي كتاب لإضافته إلى مفضلتك." : "جرب البحث بكلمات مختلفة أو اختر مكتبة أخرى من القائمة الجانبية."}</p>
+            </div>
+          `;
+          paginationBar.innerHTML = "";
+          return;
+        }
+
+        const startIndex = (state.currentPage - 1) * state.itemsPerPage;
+        const pageBooks = filteredBooks.slice(startIndex, startIndex + state.itemsPerPage);
+
+        booksGrid.innerHTML = pageBooks.map(book => {
+          const isFav = favoriteIds.has(book.id);
+          const earned = getBookEarnedPoints(book);
+          const isCompleted = earned === book.maxPoints;
+
+          return `
+            <article class="book-card ${isCompleted ? "completed-book" : ""}" data-book-id="${book.id}">
+              <div>
+                <div class="book-card-top">
+                  <span class="book-number">كتاب ${book.code}</span>
+                  <span class="book-points-pill ${isCompleted ? "earned" : ""}">
+                    ${isCompleted ? "✅ مكتمل" : "🏆"} ${earned}/${book.maxPoints} نقطة
+                  </span>
+                </div>
+                <h3 class="book-title">${book.title}</h3>
+                <div class="book-author">✍️ ${book.author}</div>
+                <p class="book-desc">${book.summary}</p>
+              </div>
+              <div class="book-card-footer">
+                <span class="quiz-cta-label">📝 3 أسئلة (${book.year})</span>
+                <button
+                  type="button"
+                  class="card-fav-btn ${isFav ? "is-fav" : ""}"
+                  data-fav-id="${book.id}"
+                  title="${isFav ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}"
+                  aria-label="المفضلة"
+                >
+                  ${isFav ? "★" : "☆"}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        if (totalPages <= 1) {
+          paginationBar.innerHTML = "";
+          return;
+        }
+
+        const current = state.currentPage;
+        let html = `<button type="button" class="page-btn" data-page="${current - 1}" ${current === 1 ? "disabled" : ""}>السابق</button>`;
+
+        const pages = [];
+        for (let i = 1; i <= totalPages; i++) {
+          if (i === 1 || i === totalPages || (i >= current - 2 && i <= current + 2)) {
+            pages.push(i);
+          } else if (pages[pages.length - 1] !== "...") {
+            pages.push("...");
+          }
+        }
+
+        pages.forEach(p => {
+          if (p === "...") {
+            html += `<span style="padding: 0 0.35rem; color: var(--text-muted);">...</span>`;
+          } else {
+            html += `<button type="button" class="page-btn ${p === current ? "active" : ""}" data-page="${p}">${p}</button>`;
+          }
+        });
+
+        html += `<button type="button" class="page-btn" data-page="${current + 1}" ${current === totalPages ? "disabled" : ""}>التالي</button>`;
+        paginationBar.innerHTML = html;
+      }
+
+      // 6. إدارة النافذة المنبثقة (Modal) وأسئلة الكتاب
+      function renderModalQuestions(book) {
+        const earned = getBookEarnedPoints(book);
+        modalBookPointsStatus.textContent = `نقاطك في هذا الكتاب: ${earned} / ${book.maxPoints} نقطة`;
+
+        modalQuestionsContainer.innerHTML = book.questions.map((q) => {
+          const isSolved = Boolean(pointsState.solvedQuestions[q.qId]);
+
+          const optionsHtml = q.options.map((optText, idx) => {
+            const isCorrectOption = idx === q.correctIndex;
+            const extraClass = isSolved && isCorrectOption ? "correct" : "";
+            const disabledAttr = isSolved ? "disabled" : "";
+            const badgeText = isSolved && isCorrectOption ? "✔ إجابة صحيحة" : "";
+
+            return `
+              <button
+                type="button"
+                class="option-btn ${extraClass}"
+                data-qid="${q.qId}"
+                data-opt-idx="${idx}"
+                ${disabledAttr}
+              >
+                <span>${optText}</span>
+                <span>${badgeText}</span>
+              </button>
+            `;
+          }).join("");
+
+          return `
+            <div class="question-card" id="card-${q.qId}">
+              <div class="question-top">
+                <div class="question-text">${q.question}</div>
+                <span class="q-points-badge ${isSolved ? "solved" : ""}">
+                  ${isSolved ? `✔ +${q.points} نقطة مكتسبة` : `+${q.points} نقطة`}
+                </span>
+              </div>
+              <div class="options-list">
+                ${optionsHtml}
+              </div>
+              <div class="q-feedback ${isSolved ? "ok" : ""}" id="fb-${q.qId}">
+                ${isSolved ? "تمت الإجابة بنجاح واحتساب النقاط في رصيدك." : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function openBookModal(bookId) {
+        const book = allBooks.find(b => b.id === bookId);
+        if (!book) return;
+
+        state.activeModalBookId = book.id;
+        modalBookBadge.textContent = `الكتاب ${book.code} (ترتيب ${book.localIndex} من 50)`;
+        modalBookTitle.textContent = book.title;
+        modalBookAuthor.textContent = book.author;
+        modalBookYear.textContent = book.year;
+        modalBookCategory.textContent = book.category;
+        modalBookLibrary.textContent = book.libraryName;
+        modalBookSummary.textContent = book.summary;
+
+        renderModalQuestions(book);
+        updateModalFavButton();
+        bookModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function updateModalFavButton() {
+        if (!state.activeModalBookId) return;
+        const isFav = favoriteIds.has(state.activeModalBookId);
+        modalFavBtn.classList.toggle("saved", isFav);
+        modalFavBtn.textContent = isFav ? "★ محفوظ في المفضلة (إزالة)" : "☆ إضافة إلى المفضلة";
+      }
+
+      function closeBookModal() {
+        bookModal.classList.remove("open");
+        state.activeModalBookId = null;
+        document.body.style.overflow = "";
+      }
+
+      function closeMobileSidebar() {
+        sidebar.classList.remove("open");
+        sidebarBackdrop.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function toggleFavorite(bookId) {
+        if (favoriteIds.has(bookId)) {
+          favoriteIds.delete(bookId);
+        } else {
+          favoriteIds.add(bookId);
+        }
+        saveFavorites();
+        renderBooksAndPagination();
+        if (state.activeModalBookId === bookId) {
+          updateModalFavButton();
+        }
+      }
+
+      // معالجة الإجابة على سؤال
+      modalQuestionsContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".option-btn");
+        if (!btn || btn.disabled || !state.activeModalBookId) return;
+
+        const book = allBooks.find(b => b.id === state.activeModalBookId);
+        if (!book) return;
+
+        const qId = btn.dataset.qid;
+        const chosenIdx = Number(btn.dataset.optIdx);
+        const questionObj = book.questions.find(q => q.qId === qId);
+        if (!questionObj) return;
+
+        if (pointsState.solvedQuestions[qId]) return;
+
+        const fbEl = document.getElementById(`fb-${qId}`);
+
+        if (chosenIdx === questionObj.correctIndex) {
+          pointsState.solvedQuestions[qId] = true;
+          pointsState.totalPoints += questionObj.points;
+          savePointsState();
+          renderModalQuestions(book);
+          renderBooksAndPagination();
+          showPointsToast(`🎉 إجابة صحيحة! حصلت على +${questionObj.points} نقطة`);
+        } else {
+          btn.classList.add("wrong");
+          btn.disabled = true;
+          if (fbEl) {
+            fbEl.className = "q-feedback err";
+            fbEl.textContent = "✖ إجابة غير صحيحة، راجع تفاصيل الكتاب أعلاه وحاول اختيار إجابة أخرى!";
+          }
+        }
+      });
+
+      // 7. ربط الأحداث التفاعلية
+      libraryListEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".lib-item");
+        if (!btn) return;
+        state.selectedLibraryId = btn.dataset.libId;
+        state.showFavoritesOnly = false;
+        state.searchQuery = "";
+        globalSearchInput.value = "";
+        clearSearchBtn.classList.remove("visible");
+        state.currentPage = 1;
+
+        updateFavCountUI();
+        renderLibrariesSidebar();
+        renderBooksAndPagination();
+        closeMobileSidebar();
+      });
+
+      libraryFilterInput.addEventListener("input", (e) => {
+        state.librarySidebarFilter = e.target.value;
+        renderLibrariesSidebar();
+      });
+
+      globalSearchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        state.currentPage = 1;
+        clearSearchBtn.classList.toggle("visible", state.searchQuery.length > 0);
+        renderLibrariesSidebar();
+        renderBooksAndPagination();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        globalSearchInput.value = "";
+        clearSearchBtn.classList.remove("visible");
+        state.currentPage = 1;
+        renderLibrariesSidebar();
+        renderBooksAndPagination();
+      });
+
+      favoritesViewBtn.addEventListener("click", () => {
+        state.showFavoritesOnly = !state.showFavoritesOnly;
+        state.currentPage = 1;
+        updateFavCountUI();
+        renderLibrariesSidebar();
+        renderBooksAndPagination();
+      });
+
+      booksGrid.addEventListener("click", (e) => {
+        const favBtn = e.target.closest(".card-fav-btn");
+        if (favBtn) {
+          e.stopPropagation();
+          const bookId = Number(favBtn.dataset.favId);
+          toggleFavorite(bookId);
+          return;
+        }
+
+        const card = e.target.closest(".book-card");
+        if (card) {
+          const bookId = Number(card.dataset.bookId);
+          openBookModal(bookId);
+        }
+      });
+
+      paginationBar.addEventListener("click", (e) => {
+        const pageBtn = e.target.closest(".page-btn");
+        if (!pageBtn || pageBtn.disabled) return;
+        const targetPage = Number(pageBtn.dataset.page);
+        if (!isNaN(targetPage)) {
+          state.currentPage = targetPage;
+          renderBooksAndPagination();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      modalFavBtn.addEventListener("click", () => {
+        if (state.activeModalBookId) {
+          toggleFavorite(state.activeModalBookId);
+        }
+      });
+
+      closeModalBtn.addEventListener("click", closeBookModal);
+      modalDoneBtn.addEventListener("click", closeBookModal);
+      bookModal.addEventListener("click", (e) => {
+        if (e.target === bookModal) closeBookModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (bookModal.classList.contains("open")) closeBookModal();
+          if (sidebar.classList.contains("open")) closeMobileSidebar();
+        }
+      });
+
+      mobileMenuBtn.addEventListener("click", () => {
+        sidebar.classList.add("open");
+        sidebarBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+
+      closeSidebarBtn.addEventListener("click", closeMobileSidebar);
+      sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+      // 8. التشغيل الأولي
+      updatePointsHUD();
+      updateFavCountUI();
+      renderLibrariesSidebar();
+      renderBooksAndPagination();
+    })();
+  </script>
+</body>
+</html>
